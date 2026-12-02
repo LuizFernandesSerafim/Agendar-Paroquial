@@ -12,29 +12,371 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <title>Agenda Paroquial</title>
+    <title>Agendamento | Agenda Paroquial</title>
 </head>
 
 <body>
-
+    <!-- Cabeçalho começa daqui para baixo ∨-->
     <header id="cabecalho"> <!-- Cabeçalho do Site -->
         <div id="texto-cabecalho">
             <h1>Agenda Paroquial</h1>
-            <p>Acompanhe a programação da nossa comunidade</p>
+            <p>Agende seu atendimento com nossa comunidade paroquial</p>
         </div>
         <img src="logo.png" alt="Logotipo da Paróquia">
     </header>
 
-     <nav id="menu-principal"> <!--Menu de Seleção de Pagina -->
+    <!-- Cabeçalho acaba aqui ^ | Incdicadores começa daqui para baixo ∨-->
+    <main id="pag-agendamento">
+
+        <fieldset id="agendamento">
+
+            <h2>Agendamento Paroquial</h2>
+            <div id="indicadores-etapas">
+
+                <div class="indicador etapa-ativa">
+                    <span>1</span>
+                    <p>Dados</p>
+                </div>
+
+                <div class="indicador">
+                    <span>2</span>
+                    <p>Serviço</p>
+                </div>
+
+                <div class="indicador">
+                    <span>3</span>
+                    <p>Local</p>
+                </div>
+
+                <div class="indicador">
+                    <span>4</span>
+                    <p>Data</p>
+                </div>
+
+                <div class="indicador">
+                    <span>5</span>
+                    <p>Revisão</p>
+                </div>
+
+            </div>
+            <!-- Indicadores acaba aqui ^ | Barra de Progresso começa daqui para baixo ∨-->
+
+            <div id="barra-progresso">
+                <div id="progresso"></div>
+            </div>
+
+            <!--Barra de Progresso acaba aqui ^ | Form para agendamento começa daqui para baixo ∨-->
+            <form id="form-agendamento">
+
+                <!-- Dados pessoais começa daqui para baixo ∨-->
+                <div class="etapa etapa-visivel" id="etapa-1">
+                    <fieldset>
+                        <legend>Dados pessoais</legend>
+
+                        <p>Preencha seus dados pessoais para começarmos o agendamento.</p>
+
+                        <div class="campo-formulario">
+                            <fieldset class="borda-info-formulario">
+                                <label for="nome">Nome Completo:</label>
+                                <input type="text" required id="nome" placeholder="Digite seu Nome Completo"
+                                    name="nome">
+                            </fieldset>
+
+                            <fieldset class="borda-info-formulario">
+                                <label for="telefone">Telefone / WhatsApp:</label>
+                                <input type="tel" required id="telefone" placeholder="(00) 00000-0000" name="telefone">
+                            </fieldset>
+
+
+                            <fieldset class="borda-info-formulario">
+                                <label for="endereco">Endereço:</label>
+                                <input type="text" id="endereco" placeholder="Digite seu endereço" name="endereco">
+                            </fieldset>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <!-- Dados Pessoais acaba aqui ^ | Seleção de serviço começa daqui para baixo ∨-->
+                <div class="etapa" id="etapa-2">
+                    <fieldset>
+                        <legend>Seleção de serviço</legend>
+                        <p>Selecione o serviço que deseja solicitar.</p>
+
+                        <div class="campo-formulario">
+
+                            <label for="servico">Serviço desejado:</label>
+                            <select id="servico" name="servico" required>
+                                <option value="" disabled selected>
+                                    Selecione um serviço
+                                </option>
+
+                                <option value="batismo">Batismo</option>
+                                <option value="casamento">Casamento</option>
+                                <option value="primeira-eucaristia">Primeira Eucaristia</option>
+                                <option value="crisma">Crisma</option>
+                                <option value="confissao">Confissão</option>
+                                <option value="direcao-espiritual">Direção Espiritual</option>
+                                <option value="atendimento-secretaria">Atendimento na Secretaria</option>
+                                <option value="intencao-missa">Intenção para missa</option>
+                                <option value="uncao-enfermos">Unção dos Enfermos</option>
+                                <option value="bencao">Bênção de Residência</option>
+                                <option value="solicitacao-missa">Solicitação de Missa</option>
+                                <option value="outro">Outros</option>
+
+                            </select>
+                        </div>
+
+                        <div id="informacoes-servico"></div>
+
+                    </fieldset>
+
+                </div>
+
+                <!-- Seleção de serviço acaba aqui ^ | Seleção de Local/Padre começa daqui para baixo ∨-->
+
+                <div class="etapa" id="etapa-3">
+
+                    <fieldset>
+
+                        <legend>Seleção de local</legend>
+
+                        <p>Selecione o local desejado para o atendimento.</p>
+                        <div class="campo-formulario">
+
+                            <fieldset class="borda-info-formulario">
+
+                                <label for="local">Local desejado:</label>
+
+                                <select id="local" name="local" required>
+
+                                    <option value="" disabled selected>
+                                        Selecione um local
+                                    </option>
+
+                                </select>
+
+                            </fieldset>
+
+                        </div>
+                        <div class="campo-formulario" id="campo-padre">
+
+                            <fieldset class="borda-info-formulario">
+
+                                <label for="padre">Sacerdote desejado:</label>
+
+                                <select id="padre" name="padre">
+
+                                    <option value="" disabled selected>
+                                        Selecione um padre
+                                    </option>
+
+                                </select>
+
+                            </fieldset>
+
+                        </div>
+                        <div id="informacoes-local"></div>
+                    </fieldset>
+                </div>
+
+                <!-- Seleção de Local/Padre acaba aqui ^ | Seleção de Data e Hora começa daqui para baixo ∨-->
+
+                <div class="etapa" id="etapa-4">
+
+                    <fieldset>
+                        <legend>Seleção de data e horário</legend>
+
+                        <p>Agora, selecione uma data e um horário disponível para o atendimento.</p>
+
+                        <div id="resumo-atendimento"></div>
+
+                        <fieldset id="calendario-agendamento">
+
+                            <legend>Data do atendimento</legend>
+
+                            <div id="cabecalho-calendario">
+                                <button type="button" id="mes-anterior" aria-label="Mês anterior">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+
+                                <h3 id="mes-ano"></h3>
+
+                                <button type="button" id="mes-seguinte" aria-label="Próximo mês">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div id="dias-semana-agendamento">
+
+                                <span>Dom</span>
+                                <span>Seg</span>
+                                <span>Ter</span>
+                                <span>Qua</span>
+                                <span>Qui</span>
+                                <span>Sex</span>
+                                <span>Sáb</span>
+
+                            </div>
+
+                            <div id="dias-mes-agendamento"></div>
+
+                            <p id="mensagem-data" role="alert"></p>
+
+                        </fieldset>
+
+                        <fieldset id="seletor-horario" hidden>
+
+                            <legend>Horário do atendimento</legend>
+
+                            <p>Selecione um horário disponível.</p>
+
+                            <div id="resumo-data-selecionada"></div>
+
+                            <div id="relogio-horarios">
+
+                                <div id="horarios-disponiveis"></div>
+
+                                <div id="centro-relogio">
+
+                                    <span id="horario-selecionado">--:--</span>
+
+                                </div>
+
+                            </div>
+
+                            <div id="legenda-horarios">
+
+                                <span class="horario-disponivel">Disponível</span>
+
+                                <span class="horario-indisponivel">Indisponível</span>
+
+                            </div>
+
+                        </fieldset>
+                        <input type="hidden" id="data-agendamento" name="data">
+
+                        <input type="hidden" id="hora-agendamento" name="hora">
+
+                    </fieldset>
+
+                </div>
+
+                <!-- Seleção de Data e Hora acaba aqui ^ | Revisão começa daqui para baixo ∨-->
+
+                <div class="etapa" id="etapa-5">
+
+                    <fieldset>
+
+                        <legend>Revisão do agendamento</legend>
+
+                        <p>Confira suas informações antes de enviar a solicitação.</p>
+
+                        <fieldset id="revisao-dados-pessoais">
+
+                            <legend>Dados pessoais</legend>
+
+                            <p>
+                                <strong>Nome:</strong>
+                                <span id="revisao-nome"></span>
+                            </p>
+
+                            <p>
+                                <strong>Telefone / WhatsApp:</strong>
+                                <span id="revisao-telefone"></span>
+                            </p>
+
+                            <p>
+                                <strong>Endereço:</strong>
+                                <span id="revisao-endereco"></span>
+                            </p>
+
+                        </fieldset>
+
+                        <fieldset id="revisao-atendimento">
+
+                            <legend>Dados do atendimento</legend>
+
+                            <p>
+                                <strong>Serviço:</strong>
+                                <span id="revisao-servico"></span>
+                            </p>
+
+                            <p>
+                                <strong>Local:</strong>
+                                <span id="revisao-local"></span>
+                            </p>
+
+                            <p id="revisao-campo-padre">
+                                <strong>Sacerdote:</strong>
+                                <span id="revisao-padre"></span>
+                            </p>
+
+                            <p>
+                                <strong>Data:</strong>
+                                <span id="revisao-data"></span>
+                            </p>
+
+                            <p>
+                                <strong>Horário:</strong>
+                                <span id="revisao-horario"></span>
+                            </p>
+
+
+                            <div id="revisao-informacoes-adicionais"></div>
+
+                        </fieldset>
+
+                        <div id="aviso-agendamento">
+
+                            <h3>
+                                <i class="bi bi-info-circle"></i>
+                                Informações importantes
+                            </h3>
+
+                            <p>
+                                Sua solicitação será analisada pela secretaria paroquial.
+                                Informaremos pelo WhatsApp se o seu horário foi confirmado ou recusado.
+                            </p>
+
+                        </div>
+
+                    </fieldset>
+
+                </div>
+
+                <!-- Revisão acaba aqui ^ | Botões de navegação do formulário daqui para baixo ∨-->
+                <div class="botoes-etapa">
+
+                    <button type="button" id="btn-voltar" class="btn-voltar">
+                        <i class="bi bi-arrow-left"></i> Voltar
+                    </button>
+
+                    <button type="button" id="btn-proximo" class="btn-proximo">
+                        Próximo <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
+            </form>
+
+        </fieldset>
+
+    </main>
+    <!-- Form para agendamento acaba aqui ^ | Menu de navegaçãp começa daqui para baixo ∨-->
+    <nav id="menu-principal"> <!--Menu de Seleção de Pagina -->
 
         <ul>
 
-            <li><a href="index.html"><i class="bi bi-calendar3"></i>Calendário</a></li> 
-            <li><a href="agendar.html" class="pagina-ativa"><i class="bi bi-calendar2-plus"></i>Agendamento</a></li> <!-- Paginas Atual-->
+            <li><a href="index.html"><i class="bi bi-calendar3"></i>Calendário</a></li>
+            <li><a href="agendar.html" class="pagina-ativa"><i class="bi bi-calendar2-plus"></i>Agendamento</a></li>
+            <!-- Paginas Atual-->
             <li><a href="loja.html"><i class="bi bi-bag"></i>Loja</a></li>
-            <li><a href="sobre.html"><i class="bi bi-info-circle"></i>Informações da Paroquia</a></li>
+            <li><a href="sobre.html"><i class="bi bi-info-circle"></i>Informações da
+                    Paroquia</a></li>
         </ul>
 
     </nav>
 
 </body>
+
+</html>
