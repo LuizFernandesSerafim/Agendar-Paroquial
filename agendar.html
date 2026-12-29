@@ -69,7 +69,7 @@
             <form id="form-agendamento">
 
                 <!-- Dados pessoais começa daqui para baixo ∨-->
-                <div class="etapa etapa-visivel" id="etapa-1">
+                <div class="etapa" id="etapa-1">
                     <fieldset>
                         <legend>Dados pessoais</legend>
 
@@ -182,7 +182,7 @@
 
                 <!-- Seleção de Local/Padre acaba aqui ^ | Seleção de Data e Hora começa daqui para baixo ∨-->
 
-                <div class="etapa" id="etapa-4">
+                <div class="etapa etapa-visivel" id="etapa-4">
 
                     <fieldset>
                         <legend>Seleção de data e horário</legend>
@@ -221,11 +221,27 @@
 
                             <div id="dias-mes-agendamento"></div>
 
-                            <p id="mensagem-data" role="alert"></p>
+                            <dialog id="popup-data" aria-labelledby="titulo-popup">
+
+                                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+
+                                <h3 id="titulo-popup">Data indisponível!</h3>
+
+                                <p id="mensagem-data" role="alert">
+                                    Esta data não está disponível para
+                                    o atendimento solicitado.
+                                    Selecione outra data.
+                                </p>
+
+                                <button type="button" id="fechar-popup">
+                                    Entendi
+                                </button>
+
+                            </dialog>
 
                         </fieldset>
 
-                        <fieldset id="seletor-horario" hidden>
+                        <fieldset id="seletor-horario">
 
                             <legend>Horário do atendimento</legend>
 
@@ -235,7 +251,30 @@
 
                             <div id="relogio-horarios">
 
-                                <div id="horarios-disponiveis"></div>
+                                <div id="horarios-disponiveis">
+
+                                    <button type="button" class="horario-agendamento horario-disponivel"
+                                        style="top: 11%; left: 50%;">
+                                        08:00
+                                    </button>
+
+                                    <button type="button"
+                                        class="horario-agendamento horario-disponivel horario-selecionado"
+                                        style="top: 50%; left: 89%;">
+                                        09:00
+                                    </button>
+
+                                    <button type="button" class="horario-agendamento horario-indisponivel"
+                                        style="top: 89%; left: 50%;">
+                                        12:00
+                                    </button>
+
+                                    <button type="button" class="horario-agendamento horario-disponivel"
+                                        style="top: 50%; left: 11%;">
+                                        14:00
+                                    </button>
+
+                                </div>
 
                                 <div id="centro-relogio">
 
@@ -348,7 +387,7 @@
                 <!-- Revisão acaba aqui ^ | Botões de navegação do formulário daqui para baixo ∨-->
                 <div class="botoes-etapa">
 
-                    <button type="button" id="btn-voltar" class="btn-voltar">
+                    <button type="button" id="btn-voltar" class="btn-voltar" hidden>
                         <i class="bi bi-arrow-left"></i> Voltar
                     </button>
 
